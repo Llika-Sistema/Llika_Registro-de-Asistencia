@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>FINTECH Connect 2026 | Control de asistencia</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- PANTALLA DE CARGA INICIAL -->
+    <div id="pantalla-carga">
+        <img
+            src="imagenes/logo.png"
+            alt="Logo"
+            class="logo-carga">
+    </div>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div class="logo-contenedor">
+                <!-- Coloca tu logo en imagenes/logo.png -->
+                <img src="imagenes/logo_simple.png" alt="Logo FINTECH Connect"
+                    class="logo" onerror="this.style.display='none'">
+            </div>
+
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <section class="introduccion">
+            <p class="etiqueta-superior">PANEL DE ORGANIZACIÓN</p>
+            <h2>Control de asistentes</h2>
+            <p>Selecciona una opción para gestionar el registro del evento.</p>
+        </section>
+
+        <!-- ACCESO AL DASHBOARD -->
+        <div class="dashboard-acceso">
+         <button
+           type="button"
+           id="btn-dashboard"
+           class="boton-dashboard"
+           aria-label="Abrir dashboard de asistencia"
+           aria-expanded="false"
+           aria-controls="seccion-dashboard"
+          title="Dashboard de asistencia">
+
+         <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M3 3v18h18"/>
+            <path d="m19 9-5 5-4-4-5 5"/>
+         </svg>
+
+         </button>
+        </div>
+
+        <nav class="navegacion" aria-label="Secciones de asistencia">
+            <button class="nav-boton activo" data-seccion="registro"
+                aria-controls="seccion-registro" aria-selected="true">
+                <span class="nav-icono">01</span>
+                <span>REGISTRO</span>
+            </button>
+
+            <button class="nav-boton" data-seccion="camara"
+                aria-controls="seccion-camara" aria-selected="false">
+                <span class="nav-icono">02</span>
+                <span>CÁMARA QR</span>
+            </button>
+
+            <button class="nav-boton" data-seccion="nuevo"
+                aria-controls="seccion-nuevo" aria-selected="false">
+                <span class="nav-icono">03</span>
+                <span>NUEVO REGISTRO</span>
+            </button>
+        </nav>
+
+        <!-- SECCIÓN: DASHBOARD DE ASISTENCIA -->
+<section id="seccion-dashboard" class="panel seccion-dashboard" hidden>
+
+    <div class="panel-cabecera">
+        <div>
+            <span class="numero-seccion">RESUMEN GENERAL</span>
+            <h3>Dashboard de asistencia</h3>
+            <p>Estado general de los participantes registrados.</p>
+        </div>
+
+        <div class="icono-panel">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-5 5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- TOTAL DE PARTICIPANTES -->
+    <div class="dashboard-total">
+        <span>TOTAL DE PARTICIPANTES</span>
+        <strong id="dashboard-total">--</strong>
+    </div>
+
+    <!-- GRÁFICO MEDIDOR -->
+    <div class="dashboard-grafico">
+
+        <h4>Distribución de asistencia</h4>
+
+        <div class="medidor-contenedor">
+
+            <svg
+                id="grafico-medidor"
+                viewBox="0 0 260 155"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Base del medidor -->
+                <path
+                    class="medidor-fondo"
+                    d="M 30 130 A 100 100 0 0 1 230 130"
+                    fill="none"
+                    stroke-width="18"
+                    stroke-linecap="butt"/>
+
+                <!-- Segmentos de los tres estados -->
+                <path
+                    id="medidor-pendiente"
+                    d="M 30 130 A 100 100 0 0 1 80 43.4"
+                    fill="none"
+                    stroke="#D69E36"
+                    stroke-width="18"
+                    stroke-linecap="butt"/>
+
+                <path
+                    id="medidor-ingreso"
+                    d="M 80 43.4 A 100 100 0 0 1 180 43.4"
+                    fill="none"
+                    stroke="#15966A"
+                    stroke-width="18"
+                    stroke-linecap="butt"/>
+
+                <path
+                    id="medidor-salida"
+                    d="M 180 43.4 A 100 100 0 0 1 230 130"
+                    fill="none"
+                    stroke="#2878C8"
+                    stroke-width="18"
+                    stroke-linecap="butt"/>
+
+            </svg>
+
+            <div class="medidor-centro">
+                <strong id="medidor-porcentaje">--%</strong>
+                <span>Asistencia</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DESGLOSE DE ESTADOS -->
+    <div class="dashboard-estados">
+
+        <h4>Detalle por estado</h4>
+
+        <div class="dashboard-estado pendiente">
+            <div class="estado-informacion">
+                <span class="estado-indicador"></span>
+                <span>Pendientes</span>
+            </div>
+            <strong id="dashboard-pendientes">--</strong>
+        </div>
+
+        <div class="dashboard-estado ingreso">
+            <div class="estado-informacion">
+                <span class="estado-indicador"></span>
+                <span>Ingresaron</span>
+            </div>
+            <strong id="dashboard-ingresaron">--</strong>
+        </div>
+
+        <div class="dashboard-estado salida">
+            <div class="estado-informacion">
+                <span class="estado-indicador"></span>
+                <span>Salieron</span>
+            </div>
+            <strong id="dashboard-salieron">--</strong>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- SECCIÓN 1: BÚSQUEDA -->
+        <section id="seccion-registro" class="panel seccion activa">
+            <div class="panel-cabecera">
+                <div>
+                    <span class="numero-seccion">SECCIÓN 01</span>
+                    <h3>Buscar participante</h3>
+                    <p>Encuentra a una persona inscrita en el evento.</p>
+                </div>
+                <div class="icono-panel">⌕</div>
+            </div>
+
+            <form id="form-busqueda" class="formulario-busqueda">
+                <label for="busqueda">Nombre, institución o número de celular</label>
+
+                <div class="busqueda-fila">
+                    <div class="campo-busqueda">
+                        <span class="lupa" aria-hidden="true">⌕</span>
+                        <input type="search" id="busqueda"
+                            placeholder="Escribe el dato que deseas buscar..."
+                            autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="boton boton-principal">
+                        BUSCAR
+                    </button>
+                </div>
+            </form>
+
+            <div id="resultado-busqueda" class="mensaje-vacio" aria-live="polite">
+                <div class="icono-vacio">⌕</div>
+                <p class="mensaje-titulo">Busca un participante</p>
+                <p>Los resultados aparecerán aquí cuando conectemos el sistema.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CÁMARA QR -->
+        <section id="seccion-camara" class="panel seccion" hidden>
+            <div class="panel-cabecera">
+                <div>
+                    <span class="numero-seccion">SECCIÓN 02</span>
+                    <h3>Escanear código QR</h3>
+                    <p>Activa la cámara para preparar el escaneo del participante.</p>
+                </div>
+                <div class="icono-panel">▦</div>
+            </div>
+
+            <div class="camara-contenedor">
+                <div id="visor-camara" class="visor-camara">
+                    <div id="lector-qr"></div>
+
+                    <div id="mensaje-camara" class="mensaje-camara">
+                        <div class="icono-camara">▣</div>
+                        <p class="mensaje-titulo">Cámara desactivada</p>
+                        <p>Al activar la cámara, la imagen aparecerá en esta área.</p>
+                    </div>
+
+                    <div class="marco-escaneo" aria-hidden="true">
+                        <span class="esquina superior-izquierda"></span>
+                        <span class="esquina superior-derecha"></span>
+                        <span class="esquina inferior-izquierda"></span>
+                        <span class="esquina inferior-derecha"></span>
+                    </div>
+                </div>
+
+                <p id="estado-camara" class="texto-estado-camara" aria-live="polite">
+                    La cámara todavía no está activada.
+                </p>
+
+                <div class="acciones-camara">
+                    <button type="button" id="btn-activar-camara"
+                        class="boton boton-principal">
+                        ACTIVAR CÁMARA
+                    </button>
+
+                    <button type="button" id="btn-detener-camara"
+                        class="boton boton-secundario" disabled>
+                        DETENER CÁMARA
+                    </button>
+                </div>
+            </div>
+            <!-- VENTANA INFORMATIVA DEL PARTICIPANTE QR -->
+            <div id="resultado-qr" class="resultado-qr" hidden>
+
+              <div class="resultado-qr-cabecera">
+                <span class="numero-seccion">PARTICIPANTE IDENTIFICADO</span>
+                <h3>Información de asistencia</h3>
+              </div>
+
+             
+         <div class="resultado-participante">
+
+         <h3 id="qr-nombre">---</h3>
+
+         <p id="qr-institucion">Institución: ---</p>
+
+         <p id="qr-estado-asistencia">Asistencia: ---</p>
+
+         <p id="qr-hora-ingreso">Hora de ingreso: ---</p>
+
+         <button
+         type="button"
+         id="btn-accion-qr"
+         class="boton boton-principal"
+         disabled>
+         ESPERANDO PARTICIPANTE
+         </button>
+
+         </div>
+
+         <p id="qr-mensaje" class="qr-mensaje" aria-live="polite"></p>
+
+         <p id="qr-mensaje" class="qr-mensaje" aria-live="polite"></p>
+
+         <button
+          type="button"
+          id="btn-accion-qr"
+          class="boton boton-principal"
+          disabled>
+          ESPERANDO PARTICIPANTE
+         </button>
+
+        </div>
+
+        </section>
+
+        <!-- SECCIÓN 3: NUEVO REGISTRO -->
+        <section id="seccion-nuevo" class="panel seccion" hidden>
+            <div class="panel-cabecera">
+                <div>
+                    <span class="numero-seccion">SECCIÓN 03</span>
+                    <h3>Nuevo participante</h3>
+                    <p>Completa los datos de la persona que se registra en el evento.</p>
+                </div>
+                <div class="icono-panel">＋</div>
+            </div>
+
+            <form id="form-nuevo-registro" class="formulario">
+                <div class="campo">
+                    <label for="nombre">Nombre completo <span>*</span></label>
+                    <input type="text" id="nombre" name="nombre"
+                        placeholder="Ej. Juan Pérez López"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="campo">
+                    <label for="institucion">Institución <span>*</span></label>
+                    <input type="text" id="institucion" name="institucion"
+                        placeholder="Nombre de la institución"
+                        autocomplete="organization" required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico <span>*</span></label>
+                    <input type="email" id="correo" name="correo"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="campo">
+                    <label for="celular">Número de celular <span>*</span></label>
+                    <input type="tel" id="celular" name="celular"
+                        placeholder="Introduce el número de celular"
+                        autocomplete="tel" required>
+                </div>
+
+                <p class="nota-formulario">
+                    Todos los campos son obligatorios.
+                </p>
+
+                <button type="submit" class="boton boton-principal boton-enviar">
+                    REGISTRAR PARTICIPANTE
+                </button>
+
+                <div id="mensaje-registro" class="mensaje-formulario"
+                    aria-live="polite"></div>
+            </form>
+        </section>
+
+        <footer class="pie-pagina">
+            <p>LLika*</p>
+            <span>Panel de control de asistencia</span>
+        </footer>
+
+    </main>
+
+    <!-- VENTANA EMERGENTE DE CONFIRMACIÓN -->
+    <div id="modal-confirmacion" class="modal-confirmacion"
+        aria-hidden="true">
+
+        <div class="modal-confirmacion-fondo"></div>
+
+        <div class="modal-confirmacion-contenido"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-confirmacion"
+            aria-describedby="descripcion-confirmacion">
+
+            <div id="icono-confirmacion" class="modal-confirmacion-icono">
+                !
+            </div>
+
+            <span class="modal-confirmacion-etiqueta">
+                VERIFICACIÓN DE ASISTENCIA
+            </span>
+
+            <h2 id="titulo-confirmacion">
+                Confirmar acción
+            </h2>
+
+            <p id="descripcion-confirmacion">
+                Revisa los datos antes de continuar.
+            </p>
+
+            <div class="modal-confirmacion-participante">
+                <span>PARTICIPANTE</span>
+                <strong id="confirmacion-nombre">Nombre del participante</strong>
+                <p id="confirmacion-institucion">Institución</p>
+            </div>
+
+            <div class="modal-confirmacion-accion">
+                <span>ACCIÓN SOLICITADA</span>
+                <strong id="confirmacion-accion">Registrar entrada</strong>
+            </div>
+
+            <p class="modal-confirmacion-advertencia">
+                Verifica que seleccionaste a la persona correcta antes
+                de confirmar el registro.
+            </p>
+
+            <div class="modal-confirmacion-botones">
+                <button type="button" id="btn-cancelar-confirmacion"
+                    class="boton boton-secundario">
+                    CANCELAR
+                </button>
+
+                <button type="button" id="btn-confirmar-accion"
+                    class="boton boton-principal">
+                    CONFIRMAR
+                </button>
+            </div>
+
+            <p id="mensaje-confirmacion" class="mensaje-confirmacion"
+                aria-live="polite"></p>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="script.js"></script>
+</body>
+</html>
